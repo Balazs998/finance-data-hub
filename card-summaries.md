@@ -27,6 +27,7 @@ One sentence on each section card.
 - Relational extracts: Point-and-click table or your own SQL? Both run in Snowflake and return the same 58 rows.
 - Automated value emails: Send each cost center owner their own budget vs actuals from a Groovy job.
 - Email only when a Jedox load fails: Email one alert a night when a Jedox Integrator load fails, warns, or loads zero rows.
+- Clear one cube slice safely: Since Jedox 2026.1, use Clear selection to clear one slice, because Clear all ignores element rights and empties the whole cube.
 - Email builder and checker: Fill in the email job from the browser, then check it for the usual traps.
 - Business Rule Studio: The demo cubes are the fictional FDH_DEMO model.
 

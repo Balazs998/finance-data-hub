@@ -108,6 +108,7 @@ nav:
       - Relational extracts: jedox/relational-extracts.md
       - Failure-only alerts: jedox/failure-alerts.md
       - Automated value emails: jedox/automated-value-emails.md
+      - Clear one cube slice: jedox/clear-a-cube-slice-safely.md
       - Create your own email:
           - Builder: jedox/email-builder.md
           - Check your email script: jedox/email-checker.md

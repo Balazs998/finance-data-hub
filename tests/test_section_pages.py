@@ -282,6 +282,15 @@ SECTIONS = {
                 False,
             ),
             (
+                "Clear one cube slice safely",
+                "clear-a-cube-slice-safely/",
+                "Jedox · Modeler",
+                "Since Jedox 2026.1, use Clear selection to clear one slice, because Clear all ignores element rights and empties the whole cube.",
+                "10 min read",
+                False,
+                False,
+            ),
+            (
                 "Email builder and checker",
                 "email-builder/",
                 "Jedox · Groovy",

@@ -1216,3 +1216,59 @@ class KeyPairMigrationTests(unittest.TestCase):
             nav.index("snowflake/automaker-close-tracker-anomaly-flags.md"),
             nav.index("snowflake/key-pair-migration.md"),
         )
+
+
+class ClearCubeSliceTests(unittest.TestCase):
+    """Jedox 04: clear one MOTORS_COST slice with Clear selection."""
+
+    def test_clear_cube_slice_keeps_the_reviewed_wording(self):
+        page = (ROOT / "docs/jedox/clear-a-cube-slice-safely.md").read_text(encoding="utf-8")
+        self.assertIn('title: "Clear one cube slice safely in Modeler"', page)
+        self.assertIn("social_image: clear-a-cube-slice-safely.png", page)
+        self.assertIn("home_tag: Modeler", page)
+        self.assertIn(
+            '<p class="post-meta">Jedox · Intermediate · ~10 min</p>',
+            page,
+        )
+        self.assertIn('class="docs-note"', page)
+        self.assertIn("Checked against the official docs · not yet run on a live system", page)
+        self.assertIn("Swipe to see the full diagram", page)
+        self.assertIn('src="../clear-all-vs-clear-selection.svg"', page)
+        self.assertIn("Clear all shows every cell empty", page)
+        self.assertIn('src="../clear-a-cube-slice-safely.png"', page)
+        self.assertIn("](snowflake-to-jedox.md)", page)
+        self.assertNotIn("github.com", page)
+        self.assertNotIn("behaviour", page)
+        self.assertNotIn("—", page)
+        self.assertNotIn("–", page)
+        self.assertNotIn("DRAFT", page)
+        self.assertNotIn("Siemens", page)
+        for figure in ("MOTORS_COST", "P100", "P200", "P300", "2026-03", "1,236,450.39", "FDH Motors"):
+            self.assertIn(figure, page)
+        self.assertEqual(page.count("behavior"), 3)
+        social = ROOT / "docs/assets/social/clear-a-cube-slice-safely.png"
+        png = social.read_bytes()
+        self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(int.from_bytes(png[16:20], "big"), 1200)
+        self.assertEqual(int.from_bytes(png[20:24], "big"), 630)
+        self.assertTrue((ROOT / "docs/jedox/clear-all-vs-clear-selection.svg").is_file())
+        self.assertTrue((ROOT / "docs/jedox/clear-all-vs-clear-selection.png").is_file())
+        self.assertTrue((ROOT / "docs/jedox/clear-a-cube-slice-safely.svg").is_file())
+        self.assertTrue((ROOT / "docs/jedox/clear-a-cube-slice-safely.webp").is_file())
+        nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertLess(
+            nav.index("jedox/automated-value-emails.md"),
+            nav.index("jedox/clear-a-cube-slice-safely.md"),
+        )
+        self.assertLess(
+            nav.index("jedox/clear-a-cube-slice-safely.md"),
+            nav.index("jedox/email-builder.md"),
+        )
+        index = (ROOT / "docs/jedox/index.md").read_text(encoding="utf-8")
+        self.assertIn('href="clear-a-cube-slice-safely/"', index)
+        summary = (
+            "Since Jedox 2026.1, use Clear selection to clear one slice, "
+            "because Clear all ignores element rights and empties the whole cube."
+        )
+        self.assertIn(summary, index)
+        self.assertIn(summary, (ROOT / "card-summaries.md").read_text(encoding="utf-8"))

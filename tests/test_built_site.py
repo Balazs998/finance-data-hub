@@ -439,6 +439,7 @@ SOCIAL_PAGES = {
     "jedox/email-checker/index.html": "email-checker.png",
     "jedox/relational-extracts/index.html": "relational-extracts.png",
     "jedox/failure-alerts/index.html": "failure-alerts.png",
+    "jedox/clear-a-cube-slice-safely/index.html": "clear-a-cube-slice-safely.png",
     "vba/new-outlook-email/index.html": "new-outlook-email.png",
     "vba/vbscript-deprecation/index.html": "vbscript-deprecation.png",
     "vba/excel-thin-front-end/index.html": "excel-thin-front-end.png",
@@ -472,6 +473,7 @@ SOCIAL_FILES = (
     "relational-extracts.png",
     "new-outlook-email.png",
     "failure-alerts.png",
+    "clear-a-cube-slice-safely.png",
     "vbscript-deprecation.png",
     "month-end-snapshots.png",
     "excel-thin-front-end.png",
@@ -1724,6 +1726,66 @@ class BuiltSiteTests(unittest.TestCase):
         sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(
             "https://balazs998.github.io/finance-data-hub/snowflake/key-pair-migration/",
+            sitemap,
+        )
+
+    def test_clear_cube_slice_page_header_diagram_and_og_image(self):
+        page = SITE / "jedox" / "clear-a-cube-slice-safely" / "index.html"
+        self.assertTrue(page.is_file(), "clear cube slice page was not built")
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("Clear one cube slice safely in Modeler: use Clear selection, not Clear all", html)
+        self.assertIn('class="docs-note"', html)
+        self.assertIn("Checked against the official docs", html)
+        self.assertNotIn("DRAFT", html)
+        self.assertNotIn("github.com", html)
+        self.assertNotIn("behaviour", html)
+        self.assertNotIn("—", html)
+        self.assertIn("MOTORS_COST", html)
+        self.assertIn("1,236,450.39", html)
+        self.assertIn('src="../clear-a-cube-slice-safely.png"', html)
+        self.assertIn('srcset="../clear-a-cube-slice-safely.webp"', html)
+        self.assertIn('srcset="../clear-a-cube-slice-safely.svg"', html)
+        self.assertIn("Jedox mascot in a purple blazer holding a glowing cube", html)
+        self.assertIn("Swipe to see the full diagram →", html)
+        self.assertIn('aria-label="What the two buttons wipe on MOTORS_COST"', html)
+        self.assertIn('src="../clear-all-vs-clear-selection.svg"', html)
+        self.assertIn("Clear all shows every cell empty", html)
+        diagram = local_target(page, "../clear-all-vs-clear-selection.svg")
+        self.assertIsNotNone(diagram)
+        self.assertTrue(diagram.is_file())
+        raster = local_target(page, "../clear-all-vs-clear-selection.png")
+        self.assertIsNotNone(raster)
+        self.assertTrue(raster.is_file())
+        header = local_target(page, "../clear-a-cube-slice-safely.png")
+        self.assertIsNotNone(header)
+        self.assertTrue(header.is_file())
+        self.assertEqual(
+            meta_contents(html, "property", "og:image"),
+            [SOCIAL_BASE + "clear-a-cube-slice-safely.png"],
+        )
+        self.assertEqual(
+            meta_contents(html, "name", "twitter:image"),
+            [SOCIAL_BASE + "clear-a-cube-slice-safely.png"],
+        )
+        self.assertNotIn("home.png", meta_contents(html, "property", "og:image")[0])
+        self.assertIn('href="../snowflake-to-jedox/"', html)
+        target = local_target(page, "../snowflake-to-jedox/")
+        self.assertIsNotNone(target)
+        self.assertTrue(target.is_file())
+        footer = html.split('<nav class="md-footer__inner', 1)[1].split("</nav>", 1)[0]
+        self.assertIn(
+            'class="md-footer__link md-footer__link--prev" aria-label="Previous: Automated value emails"',
+            footer,
+        )
+        self.assertIn('href="../automated-value-emails/"', footer)
+        self.assertIn(
+            'class="md-footer__link md-footer__link--next" aria-label="Next: Builder"',
+            footer,
+        )
+        self.assertIn('href="../email-builder/"', footer)
+        sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(
+            "https://balazs998.github.io/finance-data-hub/jedox/clear-a-cube-slice-safely/",
             sitemap,
         )
 

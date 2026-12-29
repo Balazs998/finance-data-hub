@@ -1,7 +1,7 @@
 ---
 date: 2026-12-14
 title: "Locale-safe amounts and dates in Excel VBA, without Val"
-description: "Convert 1.466.143,86 and 07.09.2026 in VBA with the file's own separators, not your regional settings. Helper module, US and German fixtures, and a tie-out."
+description: "Convert 1.466.143,86 and 07.09.2026 in VBA with the file's separators, not your regional settings. Helper module, US and German fixtures, and tie-out."
 social_image: locale-safe-conversion.png
 ---
 

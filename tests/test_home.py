@@ -145,7 +145,7 @@ class HomePageTests(unittest.TestCase):
             "Clear the slice, then load fresh actuals into the cube.",
             "One Integrator job sends every owner their numbers.",
             "Latest posts",
-            "Snowflake · Automaker series",
+            "VBA · Excel",
             "Why it matters",
             "Same sample data, three joins:",
             ">605<",
@@ -172,7 +172,7 @@ class HomePageTests(unittest.TestCase):
         dates = re.findall(r'<time class="home-date" datetime="(\d{4}-\d{2}-\d{2})">', latest)
         self.assertEqual(len(dates), 6)
         self.assertEqual(dates, sorted(dates, reverse=True))
-        self.assertIn('href="snowflake/automaker-close-tracker-anomaly-flags/"', latest)
+        self.assertIn('href="vba/locale-safe-conversion/"', latest)
         self.assertNotIn("[[latest-posts]]", self.html)
 
     def test_newsletter_box_is_absent(self):

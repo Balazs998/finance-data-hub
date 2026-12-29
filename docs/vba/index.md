@@ -51,6 +51,13 @@ hide:
     <p class="fdh-card__meta"><span aria-hidden="true">◷</span> 20 min read</p>
     <span class="fdh-card__go" aria-hidden="true">Read →</span>
   </article></li>
+  <li><article class="fdh-card">
+    <p class="fdh-card__tools">VBA · Excel</p>
+    <h3 class="fdh-card__title"><a href="locale-safe-conversion/">Locale-safe amounts and dates</a></h3>
+    <p class="fdh-card__summary">Convert German and US amount and date text with the file's separators, then tie both March extracts to 284 lines and 1,466,143.86.</p>
+    <p class="fdh-card__meta"><span aria-hidden="true">◷</span> 25 min read</p>
+    <span class="fdh-card__go" aria-hidden="true">Read →</span>
+  </article></li>
 </ul>
 <p class="fdh-next"><strong>Where the numbers come from:</strong> the <a href="../snowflake/">Snowflake</a> and <a href="../jedox/">Jedox</a> sections build the data these modules check.</p>
 
@@ -68,6 +75,12 @@ hide:
     <li><a href="../files/thinfront/FDH_ThinFront.bas" download="FDH_ThinFront.bas" data-goatcounter-click="download-FDH_ThinFront.bas" data-goatcounter-title="Download FDH_ThinFront.bas" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> FDH_ThinFront.bas</a></li>
     <li><a href="../files/thinfront/BUILD-SPEC.md" download="BUILD-SPEC.md" data-goatcounter-click="download-BUILD-SPEC.md" data-goatcounter-title="Download BUILD-SPEC.md" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> BUILD-SPEC.md</a></li>
     <li><a href="../files/thinfront/README.md" download="README.md" data-goatcounter-click="download-README.md" data-goatcounter-title="Download README.md" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> README.md</a></li>
+    <li><a href="../files/vba07/FDH_LocaleConvert.bas" download="FDH_LocaleConvert.bas" data-goatcounter-click="download-FDH_LocaleConvert.bas" data-goatcounter-title="Download FDH_LocaleConvert.bas" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> FDH_LocaleConvert.bas</a></li>
+    <li><a href="../files/vba07/FDH_LocaleDemo.bas" download="FDH_LocaleDemo.bas" data-goatcounter-click="download-FDH_LocaleDemo.bas" data-goatcounter-title="Download FDH_LocaleDemo.bas" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> FDH_LocaleDemo.bas</a></li>
+    <li><a href="../files/vba07/locale_fixture.csv" download="locale_fixture.csv" data-goatcounter-click="download-locale_fixture.csv" data-goatcounter-title="Download locale_fixture.csv" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> locale_fixture.csv</a></li>
+    <li><a href="../files/vba07/erp_extract_2026-03_us.csv" download="erp_extract_2026-03_us.csv" data-goatcounter-click="download-erp_extract_2026-03_us.csv" data-goatcounter-title="Download erp_extract_2026-03_us.csv" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> erp_extract_2026-03_us.csv</a></li>
+    <li><a href="../files/vba07/erp_extract_2026-03_de.csv" download="erp_extract_2026-03_de.csv" data-goatcounter-click="download-erp_extract_2026-03_de.csv" data-goatcounter-title="Download erp_extract_2026-03_de.csv" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> erp_extract_2026-03_de.csv</a></li>
+    <li><a href="../files/vba07/README.md" download="README.md" data-goatcounter-click="download-README.md" data-goatcounter-title="Download README.md" data-goatcounter-no-session="1"><span aria-hidden="true">↓</span> README.md</a></li>
   </ul>
   <p class="fdh-downloads__all"><a href="../downloads/">All downloads →</a></p>
 </section>

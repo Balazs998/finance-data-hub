@@ -1272,3 +1272,116 @@ class ClearCubeSliceTests(unittest.TestCase):
         )
         self.assertIn(summary, index)
         self.assertIn(summary, (ROOT / "card-summaries.md").read_text(encoding="utf-8"))
+
+
+class LocaleSafeConversionTests(unittest.TestCase):
+    """VBA 07: convert amounts and dates by the file's locale, not the machine."""
+
+    def test_locale_safe_conversion_keeps_reviewed_figures_and_site_downloads(self):
+        page = (ROOT / "docs/vba/locale-safe-conversion.md").read_text(encoding="utf-8")
+        self.assertIn(
+            'title: "Locale-safe amounts and dates in Excel VBA, without Val"',
+            page,
+        )
+        self.assertIn("social_image: locale-safe-conversion.png", page)
+        self.assertIn(
+            '<p class="post-meta">VBA · Excel · Intermediate · ~25 min</p>',
+            page,
+        )
+        self.assertIn('class="docs-note"', page)
+        self.assertIn(
+            "The macros were checked statically and against the demo data.",
+            page,
+        )
+        self.assertIn(
+            "They have not yet been run live in Windows Excel under US and German regional settings.",
+            page,
+        )
+        self.assertNotIn("pending before merge", page.lower())
+        self.assertIn("Swipe to see the full diagram", page)
+        self.assertIn('src="../locale-safe-conversion-flow.svg"', page)
+        self.assertIn("](../snowflake/automaker-erp-control-totals.md)", page)
+        self.assertIn("](month-close-checks.md)", page)
+        self.assertNotIn("github.com", page)
+        self.assertNotIn("—", page)
+        self.assertNotIn("DRAFT", page)
+        self.assertNotIn("Siemens", page)
+        self.assertNotIn("/workspace/", page)
+        for figure in (
+            "1,466,143.86",
+            "1.466.143,86",
+            "1,430,954.37",
+            "6,035.36",
+            "284",
+            "36",
+            "0.00",
+            "FDH Motors",
+            "1466143.8599999992",
+        ):
+            self.assertIn(figure, page)
+        labels = (
+            "[[download:vba07/FDH_LocaleConvert.bas|Download FDH_LocaleConvert.bas]]",
+            "[[download:vba07/FDH_LocaleDemo.bas|Download FDH_LocaleDemo.bas]]",
+            "[[download:vba07/locale_fixture.csv|Download locale_fixture.csv]]",
+            "[[download:vba07/erp_extract_2026-03_us.csv|Download erp_extract_2026-03_us.csv]]",
+            "[[download:vba07/erp_extract_2026-03_de.csv|Download erp_extract_2026-03_de.csv]]",
+            "[[download:vba07/README.md|Download README.md]]",
+        )
+        found = re.findall(r"\[\[download:[^\]]+\]\]", page)
+        self.assertEqual(tuple(found), labels)
+        pack = ROOT / "docs/files/vba07"
+        names = sorted(path.name for path in pack.iterdir() if path.is_file())
+        self.assertEqual(
+            names,
+            [
+                "FDH_LocaleConvert.bas",
+                "FDH_LocaleDemo.bas",
+                "README.md",
+                "erp_extract_2026-03_de.csv",
+                "erp_extract_2026-03_us.csv",
+                "locale_fixture.csv",
+            ],
+        )
+        for path in pack.iterdir():
+            if path.suffix == ".bas":
+                data = path.read_bytes()
+                self.assertIn(b"\r\n", data, path.name)
+                self.assertEqual(data.count(b"\n"), data.count(b"\r\n"), path.name)
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("Siemens", text, path.name)
+            self.assertNotIn("/workspace/", text, path.name)
+            self.assertNotIn("github.com", text, path.name)
+        convert = (pack / "FDH_LocaleConvert.bas").read_text(encoding="utf-8")
+        self.assertIn('Attribute VB_Name = "FDH_LocaleConvert"', convert)
+        self.assertIn("Public Function TryParseAmount", convert)
+        self.assertIn("Public Function TryParseDate", convert)
+        demo = (pack / "FDH_LocaleDemo.bas").read_text(encoding="utf-8")
+        self.assertIn("Public Sub RunLocaleCheck()", demo)
+        self.assertIn("Public Sub RunExtractTieOut()", demo)
+        us = (pack / "erp_extract_2026-03_us.csv").read_text(encoding="utf-8")
+        de = (pack / "erp_extract_2026-03_de.csv").read_text(encoding="utf-8")
+        self.assertIn("TRAILER;284;;1,466,143.86", us)
+        self.assertIn("TRAILER;284;;1.466.143,86", de)
+        self.assertEqual(us.count("\n"), 286)
+        self.assertEqual(de.count("\n"), 286)
+        fixture = (pack / "locale_fixture.csv").read_text(encoding="utf-8")
+        self.assertEqual(fixture.count("\n"), 37)
+        self.assertTrue((ROOT / "docs/vba/locale-safe-conversion-flow.svg").is_file())
+        social = ROOT / "docs/assets/social/locale-safe-conversion.png"
+        png = social.read_bytes()
+        self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(int.from_bytes(png[16:20], "big"), 1200)
+        self.assertEqual(int.from_bytes(png[20:24], "big"), 630)
+        nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertLess(
+            nav.index("vba/excel-thin-front-end.md"),
+            nav.index("vba/locale-safe-conversion.md"),
+        )
+        index = (ROOT / "docs/vba/index.md").read_text(encoding="utf-8")
+        self.assertIn('href="locale-safe-conversion/"', index)
+        summary = (
+            "Convert German and US amount and date text with the file's separators, "
+            "then tie both March extracts to 284 lines and 1,466,143.86."
+        )
+        self.assertIn(summary, index)
+        self.assertIn(summary, (ROOT / "card-summaries.md").read_text(encoding="utf-8"))

@@ -118,6 +118,7 @@ nav:
       - VBScript deprecation: vba/vbscript-deprecation.md
       - Month-close checks: vba/month-close-checks.md
       - Excel as a thin front end: vba/excel-thin-front-end.md
+      - Locale-safe conversion: vba/locale-safe-conversion.md
   - Power BI:
       - power-bi/index.md
       - Power BI on Snowflake views: power-bi/power-bi-snowflake-views.md

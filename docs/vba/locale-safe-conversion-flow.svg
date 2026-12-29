@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Read amounts and dates by the file's locale</title>
+  <desc id="d">Text from a file, for example 1.466.143,86, enters together with the file's profile: decimal comma, thousands period, date order DMY. A shape check accepts only digits, one decimal separator and groups of three digits. Digits then go to CDec and CCur and come out as the Currency 1,466,143.86. Text that fails the shape check is rejected and stays as text. A note beside the flow says the machine's regional settings are not read.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/></marker>
+  </defs>
+  <style>
+    .h{font:700 22px 'Space Grotesk',system-ui,sans-serif;fill:#E6EDF3}
+    .b{font:600 16px Inter,system-ui,sans-serif;fill:#E6EDF3}
+    .m{font:400 14px Inter,system-ui,sans-serif;fill:#B7C5D3}
+    .q{font:400 13px Inter,system-ui,sans-serif;fill:#9AA7B4}
+    .c{font:500 15px 'JetBrains Mono',ui-monospace,monospace;fill:#38BDF8}
+    .ok{font:600 15px 'JetBrains Mono',ui-monospace,monospace;fill:#A3E635}
+    .warn{font:600 14px Inter,system-ui,sans-serif;fill:#FBBF24}
+  </style>
+  <rect width="840" height="420" fill="#0F1720"/>
+  <text x="16" y="32" class="h">File profile in, Currency or Date out</text>
+
+  <!-- Profile of the file -->
+  <rect x="16" y="48" width="560" height="52" rx="10" fill="#18222E" stroke="#38BDF8"/>
+  <text x="32" y="70" class="b">Profile of the file</text>
+  <text x="32" y="90" class="c">decimal ,    thousands .    date order DMY</text>
+  <path d="M296 100 V118" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 1 Text -->
+  <rect x="16" y="128" width="168" height="108" rx="12" fill="#18222E" stroke="#2A3847"/>
+  <text x="32" y="154" class="q">Input</text>
+  <text x="32" y="178" class="b">Text from the file</text>
+  <text x="32" y="208" class="c">1.466.143,86</text>
+
+  <line x1="184" y1="182" x2="208" y2="182" stroke="#38BDF8" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 2 Shape check -->
+  <rect x="212" y="128" width="188" height="108" rx="12" fill="#1F2B39" stroke="#38BDF8"/>
+  <text x="228" y="154" class="q">Check</text>
+  <text x="228" y="178" class="b">Shape check</text>
+  <text x="228" y="202" class="m">digits, one decimal</text>
+  <text x="228" y="220" class="m">mark, groups of three</text>
+
+  <line x1="400" y1="182" x2="424" y2="182" stroke="#38BDF8" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 3 Build -->
+  <rect x="428" y="128" width="176" height="108" rx="12" fill="#18222E" stroke="#2A3847"/>
+  <text x="444" y="154" class="q">Convert</text>
+  <text x="444" y="178" class="b">Build from digits</text>
+  <text x="444" y="208" class="c">CDec, then CCur</text>
+
+  <line x1="604" y1="182" x2="628" y2="182" stroke="#38BDF8" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 4 Currency -->
+  <rect x="632" y="128" width="192" height="108" rx="12" fill="#18222E" stroke="#A3E635"/>
+  <text x="648" y="154" class="q">Output</text>
+  <text x="648" y="178" class="b">Currency</text>
+  <text x="648" y="208" class="ok">1,466,143.86</text>
+
+  <!-- Reject branch -->
+  <path d="M306 236 V268" fill="none" stroke="#FBBF24" stroke-width="2" marker-end="url(#w)"/>
+  <text x="316" y="258" class="warn">does not fit</text>
+  <rect x="212" y="276" width="188" height="72" rx="12" fill="#1A222C" stroke="#8A7340"/>
+  <text x="228" y="304" class="warn">Rejected</text>
+  <text x="228" y="326" class="m">the text is kept</text>
+
+  <!-- Regional settings, not read -->
+  <rect x="520" y="276" width="304" height="72" rx="12" fill="#141C26" stroke="#9AA7B4" stroke-dasharray="6 5"/>
+  <text x="536" y="304" class="q">Regional settings of this machine</text>
+  <text x="536" y="326" class="m">not read</text>
+
+  <text x="16" y="392" class="q">The helper never asks the machine what a file meant.</text>
+</svg>

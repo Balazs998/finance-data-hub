@@ -37,6 +37,7 @@ One sentence on each section card.
 - Your VBA email macro after New Outlook: Classic or New Outlook? What to switch to when VBA can't send, and a fallback so no month-end mail is lost.
 - Is your finance workbook hit by VBScript deprecation?: Find the macros that use VBScript RegExp or call a .vbs script before Windows turns VBScript off.
 - Excel as a thin front end: Move P&L and variance into Snowflake views and refresh the workbook with one button.
+- Locale-safe amounts and dates: Convert German and US amount and date text with the file's separators, then tie both March extracts to 284 lines and 1,466,143.86.
 
 ## Power BI
 

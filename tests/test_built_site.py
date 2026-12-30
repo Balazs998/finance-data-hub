@@ -440,6 +440,7 @@ SOCIAL_PAGES = {
     "jedox/relational-extracts/index.html": "relational-extracts.png",
     "jedox/failure-alerts/index.html": "failure-alerts.png",
     "jedox/clear-a-cube-slice-safely/index.html": "clear-a-cube-slice-safely.png",
+    "vba/locale-safe-conversion/index.html": "locale-safe-conversion.png",
     "vba/new-outlook-email/index.html": "new-outlook-email.png",
     "vba/vbscript-deprecation/index.html": "vbscript-deprecation.png",
     "vba/excel-thin-front-end/index.html": "excel-thin-front-end.png",
@@ -485,6 +486,7 @@ SOCIAL_FILES = (
     "automaker-erp-control-totals.png",
     "automaker-close-tracker-anomaly-flags.png",
     "planning-tool-load-file.png",
+    "locale-safe-conversion.png",
 )
 
 
@@ -1115,9 +1117,10 @@ class BuiltSiteTests(unittest.TestCase):
         )
         self.assertIn('href="../month-close-checks/"', footer)
         self.assertIn(
-            'class="md-footer__link md-footer__link--next" aria-label="Next: Power BI"',
+            'class="md-footer__link md-footer__link--next" aria-label="Next: Locale-safe conversion"',
             footer,
         )
+        self.assertIn('href="../locale-safe-conversion/"', footer)
 
 
     def test_fx_rate_lock_page_diagram_downloads_and_og_image(self):
@@ -1786,6 +1789,67 @@ class BuiltSiteTests(unittest.TestCase):
         sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(
             "https://balazs998.github.io/finance-data-hub/jedox/clear-a-cube-slice-safely/",
+            sitemap,
+        )
+
+    def test_locale_safe_conversion_page_diagram_downloads_and_og_image(self):
+        page = SITE / "vba" / "locale-safe-conversion" / "index.html"
+        self.assertTrue(page.is_file(), "locale-safe conversion page was not built")
+        html = page.read_text(encoding="utf-8")
+        self.assertIn(
+            "Read amounts and dates by the file's locale, not yours: a VBA converter without Val",
+            html,
+        )
+        self.assertIn('class="docs-note"', html)
+        self.assertIn("checked statically and against the demo data", html)
+        self.assertIn(
+            "not yet been run live in Windows Excel under US and German regional settings",
+            html,
+        )
+        self.assertNotIn("DRAFT", html)
+        self.assertNotIn("github.com", html)
+        self.assertNotIn("pending before merge", html.lower())
+        self.assertIn("1,466,143.86", html)
+        self.assertIn("1.466.143,86", html)
+        self.assertIn("Swipe to see the full diagram →", html)
+        self.assertIn('src="../locale-safe-conversion-flow.svg"', html)
+        diagram = local_target(page, "../locale-safe-conversion-flow.svg")
+        self.assertIsNotNone(diagram)
+        self.assertTrue(diagram.is_file())
+        self.assertEqual(
+            meta_contents(html, "property", "og:image"),
+            [SOCIAL_BASE + "locale-safe-conversion.png"],
+        )
+        self.assertEqual(html.count("md-button download"), 6)
+        for relative in (
+            "vba07/FDH_LocaleConvert.bas",
+            "vba07/FDH_LocaleDemo.bas",
+            "vba07/locale_fixture.csv",
+            "vba07/erp_extract_2026-03_us.csv",
+            "vba07/erp_extract_2026-03_de.csv",
+            "vba07/README.md",
+        ):
+            self.assertIn(f"files/{relative}", html)
+            target = local_target(page, f"../../files/{relative}")
+            self.assertIsNotNone(target, relative)
+            self.assertTrue(target.is_file(), relative)
+        convert = local_target(page, "../../files/vba07/FDH_LocaleConvert.bas")
+        data = convert.read_bytes()
+        self.assertIn(b"\r\n", data)
+        self.assertEqual(data.count(b"\n"), data.count(b"\r\n"))
+        footer = html.split('<nav class="md-footer__inner', 1)[1].split("</nav>", 1)[0]
+        self.assertIn(
+            'class="md-footer__link md-footer__link--prev" aria-label="Previous: Excel as a thin front end"',
+            footer,
+        )
+        self.assertIn('href="../excel-thin-front-end/"', footer)
+        self.assertIn(
+            'class="md-footer__link md-footer__link--next" aria-label="Next: Power BI"',
+            footer,
+        )
+        sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(
+            "https://balazs998.github.io/finance-data-hub/vba/locale-safe-conversion/",
             sitemap,
         )
 
